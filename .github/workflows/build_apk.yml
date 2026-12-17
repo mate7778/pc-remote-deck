@@ -15,6 +15,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Patch Buildozer build-tools version to 34.0.0
+        run: |
+          python3 -c '
+          import buildozer.targets.android as a
+          p = a.__file__
+          txt = open(p, "r").read()
+          txt = txt.replace("build-tools;{}".format("{}"), "build-tools;34.0.0")
+          txt = txt.replace("build-tools;38.0.0rc1", "build-tools;34.0.0")
+          import re
+          txt = re.sub(r"\"build-tools;\{[^\}]+\}\"", "\"build-tools;34.0.0\"", txt)
+          txt = re.sub(r"f\"build-tools;\{[^\}]+\}\"", "\"build-tools;34.0.0\"", txt)
+          open(p, "w").write(txt)
+          print("Patched:", p)
+          '
+
       - name: Build APK with Buildozer
         run: |
           git config --global --add safe.directory /github/workspace
