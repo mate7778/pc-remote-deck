@@ -5,7 +5,7 @@ package.domain = org.pcremote.mobile
 source.dir = .
 source.include_exts = py,png,jpg,kv,ttf,json
 version = 1.0.0
-requirements = python3,kivy==2.3.0
+requirements = python3==3.11.14,hostpython3==3.11.14,kivy==2.3.0
 orientation = portrait
 fullscreen = 0
 android.permissions = INTERNET,ACCESS_NETWORK_STATE,ACCESS_WIFI_STATE
